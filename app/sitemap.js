@@ -1,5 +1,7 @@
+import { SITE_URL } from '@/lib/constants'
+
 export default function sitemap() {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://flg-immigration.preview.emergentagent.com'
+  const baseUrl = SITE_URL
 
   return [
     {

@@ -8,13 +8,11 @@ import { translations } from '@/lib/translations'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import {
-  Globe, Plane, Users, Shield, FileText, Home, Heart,
-  ArrowRight, Check, Scale, Landmark, BookOpen, UserCheck,
-  Gavel, ShieldCheck, MessageSquare
+  Globe, FileText, Home, Heart, Shield, Briefcase,
+  ArrowRight, Check, Scale, MessageSquare
 } from 'lucide-react'
 
-const immigrationIcons = [Users, Plane, Heart, Landmark, BookOpen, ShieldCheck]
-const practiceIcons = { Shield: Shield, FileText: FileText, Home: Home, Heart: Heart }
+const practiceIcons = { Briefcase, FileText, Home, Globe, Heart, Shield }
 
 export default function HomePage() {
   const { language } = useLanguage()
@@ -108,28 +106,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Immigration Feature Section */}
+      {/* Practice Areas Section (principal) */}
       <section className="py-20 lg:py-28 bg-white">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
             <div>
-              <div className="flex items-center space-x-2 text-flg-accent text-sm font-semibold uppercase tracking-[0.2em] mb-4">
-                <div className="w-8 h-[2px] bg-flg-accent" />
-                <span>{language === 'en' ? 'Our Primary Focus' : 'Nuestro Enfoque Principal'}</span>
-              </div>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-flg-dark mb-6">
-                {t.immigration.title}
+                {t.practiceAreas.title}
               </h2>
-              <p className="text-lg text-flg-dark/70 leading-relaxed mb-4">
-                {t.immigration.subtitle}
-              </p>
               <p className="text-lg text-flg-dark/70 leading-relaxed mb-8">
-                {language === 'en'
-                  ? 'We understand that behind every visa, status, or filing is a personal story and a goal worth protecting.'
-                  : 'Entendemos que detr\u00e1s de cada visa, estatus o solicitud hay una historia personal y un objetivo que vale la pena proteger.'}
+                {t.practiceAreas.subtitle}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <a href="sms:+12018610500" aria-label="Text Figueroa Law Group about immigration">
+                <a href="sms:+12018610500" aria-label="Text Figueroa Law Group">
                   <Button size="lg" variant="outline" className="border-flg-navy text-flg-navy hover:bg-flg-navy hover:text-white font-semibold px-8">
                     <MessageSquare className="mr-2 h-5 w-5" />
                     {language === 'en' ? 'Text Us' : 'Escr\u00edbanos'}
@@ -137,7 +126,7 @@ export default function HomePage() {
                 </a>
                 <Link href="/contact">
                   <Button size="lg" className="bg-flg-accent hover:bg-flg-blue text-white font-semibold px-8">
-                    {t.immigration.cta}
+                    {t.nav.schedule}
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
@@ -158,17 +147,18 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {t.immigration.services.map((service, i) => {
-              const Icon = immigrationIcons[i] || Globe
+          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+            {t.practiceAreas.areas.map((area, i) => {
+              const Icon = practiceIcons[area.icon] || Scale
               return (
                 <Card key={i} className="group border border-flg-light/80 hover:border-flg-accent/30 hover:shadow-lg transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="w-12 h-12 rounded-lg bg-flg-accent/10 flex items-center justify-center mb-4 group-hover:bg-flg-accent/20 transition-colors">
                       <Icon className="h-6 w-6 text-flg-accent" />
                     </div>
-                    <h3 className="font-serif text-lg font-semibold text-flg-dark mb-2">{service.title}</h3>
-                    <p className="text-sm text-flg-dark/60 leading-relaxed">{service.desc}</p>
+                    <h3 className="font-serif text-xl font-semibold text-flg-dark mb-2">{area.title}</h3>
+                    <p className="text-sm font-semibold text-flg-accent mb-3">{area.tagline}</p>
+                    <p className="text-sm text-flg-dark/70 leading-relaxed">{area.desc}</p>
                   </CardContent>
                 </Card>
               )
@@ -177,30 +167,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Practice Areas Section */}
+      {/* Additional Legal Services */}
       <section className="py-20 lg:py-28 bg-[#f8f9fb]">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center mb-14">
-            <div className="flex items-center justify-center space-x-2 text-flg-accent text-sm font-semibold uppercase tracking-[0.2em] mb-4">
-              <div className="w-8 h-[2px] bg-flg-accent" />
-              <span>{language === 'en' ? 'Comprehensive Legal Services' : 'Servicios Legales Integrales'}</span>
-              <div className="w-8 h-[2px] bg-flg-accent" />
-            </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-flg-dark mb-4">
-              {t.practiceAreas.title}
+              {t.additionalServices.title}
             </h2>
-            <p className="text-lg text-flg-dark/60 max-w-2xl mx-auto mb-3">
-              {t.practiceAreas.subtitle}
-            </p>
-            <p className="text-lg text-flg-dark/60 max-w-3xl mx-auto">
-              {language === 'en'
-                ? "Whether you\u2019re seeking to build a new life, grow a business, or protect what you\u2019ve built, we provide strategic legal solutions rooted in clarity, empathy, and trust."
-                : "Ya sea que busque construir una nueva vida, hacer crecer un negocio o proteger lo que ha construido, brindamos soluciones legales estrat\u00e9gicas basadas en claridad, empat\u00eda y confianza."}
+            <p className="text-lg text-flg-dark/60 max-w-2xl mx-auto">
+              {t.additionalServices.subtitle}
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {t.practiceAreas.areas.map((area, i) => {
+          <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            {t.additionalServices.areas.map((area, i) => {
               const Icon = practiceIcons[area.icon] || Scale
               return (
                 <Card key={i} className="group border-0 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">

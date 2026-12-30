@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://flg-immigration.preview.emergentagent.com/sitemap.xml
+Sitemap: https://flgus.com/sitemap.xml

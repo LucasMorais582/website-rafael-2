@@ -51,7 +51,13 @@ export default function FAQPage() {
                         {item.q}
                       </AccordionTrigger>
                       <AccordionContent className="text-flg-dark/70 leading-relaxed pb-5">
-                        {item.a}
+                        <p>{item.a}</p>
+                        {item.list && (
+                          <ul className="list-disc pl-5 my-3 space-y-1">
+                            {item.list.map((entry, i) => <li key={i}>{entry}</li>)}
+                          </ul>
+                        )}
+                        {item.outro && <p>{item.outro}</p>}
                       </AccordionContent>
                     </AccordionItem>
                   ))}

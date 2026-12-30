@@ -13,10 +13,10 @@ export default function Footer() {
   const contact = translations[language].contact
 
   const practiceLinks = [
-    { href: '/for-individuals', label: language === 'en' ? 'Immigration & Citizenship' : 'Inmigraci\u00f3n y Ciudadan\u00eda' },
-    { href: '/for-businesses', label: language === 'en' ? 'Business Immigration' : 'Inmigraci\u00f3n Empresarial' },
-    { href: '/for-individuals', label: language === 'en' ? 'Estate Planning' : 'Planificaci\u00f3n Patrimonial' },
-    { href: '/for-individuals', label: language === 'en' ? 'Real Estate' : 'Bienes Ra\u00edces' },
+    { href: '/for-businesses', label: language === 'en' ? 'Corporate & Business Law' : 'Derecho Corporativo y Empresarial' },
+    { href: '/for-individuals', label: language === 'en' ? 'Trusts & Estate Planning' : 'Fideicomisos y Planificaci\u00f3n Patrimonial' },
+    { href: '/for-individuals', label: language === 'en' ? 'Real Estate Law' : 'Derecho Inmobiliario' },
+    { href: '/for-individuals#immigration', label: language === 'en' ? 'Immigration Law' : 'Ley de Inmigraci\u00f3n' },
     { href: '/for-individuals', label: language === 'en' ? 'Family Law' : 'Derecho Familiar' },
     { href: '/for-individuals', label: language === 'en' ? 'Bankruptcy' : 'Bancarrota' },
   ]

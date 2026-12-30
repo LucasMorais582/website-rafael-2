@@ -4,6 +4,7 @@ import { LanguageProvider } from '@/components/LanguageProvider'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import StickyCallButton from '@/components/StickyCallButton'
+import { SITE_URL } from '@/lib/constants'
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -20,24 +21,23 @@ const inter = Inter({
 
 export const metadata = {
   title: {
-    default: 'Figueroa Law Group | Immigration Attorney NJ & NY',
+    default: 'Figueroa Law Group | Business, Estate Planning, Real Estate & Immigration Law',
     template: '%s | Figueroa Law Group',
   },
-  description: 'Figueroa Law Group (FLG) is a trusted immigration law firm serving New Jersey and New York. Over 25 years of experience in immigration, estate planning, real estate, family law, and bankruptcy.',
-  keywords: ['Immigration Attorney New Jersey', 'Immigration Lawyer NJ', 'Bankruptcy Attorney NJ', 'Estate Planning Lawyer NJ', 'Immigration Law Firm NY', 'Hoboken Immigration Lawyer', 'Figueroa Law Group'],
+  description: 'Bilingual law firm serving New York and New Jersey in business law, trusts and estate planning, and real estate, with nationwide immigration representation. Over 25 years of experience.',
+  keywords: ['Business Lawyer NJ', 'Corporate Attorney New Jersey', 'Real Estate Attorney NJ', 'Immigration Attorney New Jersey', 'Immigration Lawyer NJ', 'Bankruptcy Attorney NJ', 'Estate Planning Lawyer NJ', 'Immigration Law Firm NY', 'Hoboken Immigration Lawyer', 'Figueroa Law Group'],
   authors: [{ name: 'Figueroa Law Group' }],
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: process.env.NEXT_PUBLIC_BASE_URL,
     siteName: 'Figueroa Law Group',
-    title: 'Figueroa Law Group | Immigration Attorney NJ & NY',
-    description: 'Turning uncertainty into a clear way forward. Trusted immigration and legal services in New Jersey and New York.',
+    title: 'Figueroa Law Group | Business, Estate Planning, Real Estate & Immigration Law',
+    description: 'Turning uncertainty into a clear way forward. Business, estate planning, real estate, and immigration law in New York and New Jersey.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Figueroa Law Group | Immigration Attorney NJ & NY',
-    description: 'Turning uncertainty into a clear way forward. Trusted immigration and legal services in New Jersey and New York.',
+    title: 'Figueroa Law Group | Business, Estate Planning, Real Estate & Immigration Law',
+    description: 'Turning uncertainty into a clear way forward. Business, estate planning, real estate, and immigration law in New York and New Jersey.',
   },
   robots: {
     index: true,
@@ -55,11 +55,11 @@ export default function RootLayout({ children }) {
     '@type': 'LegalService',
     name: 'Figueroa Law Group',
     alternateName: 'FLG',
-    url: process.env.NEXT_PUBLIC_BASE_URL,
+    url: SITE_URL,
     telephone: '(201) 861-0500',
     email: 'info@flgus.com',
     foundingDate: '1999',
-    description: 'Immigration law firm serving New Jersey and New York with over 25 years of experience.',
+    description: 'Bilingual law firm with over 25 years of experience in corporate and business law, trusts and estate planning, real estate, and immigration.',
     areaServed: ['New Jersey', 'New York'],
     knowsLanguage: ['English', 'Spanish', 'Portuguese', 'French'],
     priceRange: '$$',
